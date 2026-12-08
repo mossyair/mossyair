@@ -1,5 +1,5 @@
 --- index.orig.js	2026-12-08 22:00:25.458427180 +0000
-+++ index.js	2026-12-08 22:00:34.551869728 +0000
++++ index.js	2026-12-08 22:36:13.623683020 +0000
 @@ -446,7 +446,8 @@
      noProjects: "No projects yet.",
      noImages: "No images yet.",
@@ -30,7 +30,29 @@
    }
  };
  function s(key, L) {
-@@ -804,8 +807,9 @@
+@@ -526,6 +529,13 @@
+     const p = url.pathname;
+     const method = request.method;
+     try {
++      if (p === "/api/site.js" && method === "GET") {
++        const orig = await env.ASSETS.fetch(new Request(new URL("/js/site.js", url)));
++        const src = await orig.text();
++        return new Response(patchSiteJs(src), {
++          headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=300" }
++        });
++      }
+       const naama = await handleNaama(request, env, url, method);
+       if (naama) return naama;
+       if (p === "/api/content" && method === "GET") {
+@@ -730,6 +740,7 @@
+       `<div class="tagline" id="tagline">${escHtml(tagline)}</div>`
+     );
+   }
++  html = html.replace('<script src="/js/site.js"></script>', '<script src="/api/site.js"></script>');
+   const notFound = key === "project" && !project;
+   return new Response(html, {
+     status: notFound ? 404 : 200,
+@@ -804,8 +815,9 @@
    media += galleryImages.map((x, i) => imgTag(x, p.title, !hasInline && noVideo && i === 0)).join("");
    const proseHtml = desc ? paragraphs(desc, p.images, p.title, noVideo) : "";
    const naamaLink = projectSlug(p) === "naama" ? `<p class="detail-cta"><a href="/naama">${escHtml(s("talkToNaama", L))}</a></p>` : "";
@@ -41,3 +63,29 @@
  }
  __name(renderProject, "renderProject");
  function jsonLd(c, key, project, canonical, L) {
+@@ -1140,6 +1152,25 @@
+   }[type] || "";
+ }
+ __name(extFromType, "extFromType");
++
++// Adds the Zippora WhatsApp button to the client renderer in /js/site.js.
++// Served at /api/site.js; if an anchor is missing, the original is returned unchanged.
++var ZIPPORA_WA = "https://wa.me/34633271107?text=Hola%2C%20S%C3%A9fora.";
++function patchSiteJs(src) {
++  const steps = [
++    ["talkToNaama: 'Talk with Naama →'", "talkToNaama: 'Talk with Naama →', talkToZippora: 'Talk with Zippora on WhatsApp →'"],
++    ["talkToNaama: 'Habla con Naama →'", "talkToNaama: 'Habla con Naama →', talkToZippora: 'Habla con Séfora por WhatsApp →'"],
++    ["talkToNaama: 'Parla amb la Naama →'", "talkToNaama: 'Parla amb la Naama →', talkToZippora: 'Parla amb la Sèfora per WhatsApp →'"],
++    ["        naamaLink +\n", "        naamaLink + (projectSlug(p) === 'zippora' ? '<p class=\"detail-cta\"><a href=\"" + ZIPPORA_WA + "\" target=\"_blank\" rel=\"noopener\">' + esc(s('talkToZippora', L)) + '</a></p>' : '') +\n"]
++  ];
++  let out = src;
++  for (const [a, b] of steps) {
++    if (out.split(a).length !== 2) return src;
++    out = out.replace(a, b);
++  }
++  return out;
++}
++__name(patchSiteJs, "patchSiteJs");
+ export {
+   index_default as default
+ };
