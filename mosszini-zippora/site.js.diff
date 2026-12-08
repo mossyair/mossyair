@@ -1,0 +1,46 @@
+--- site.orig.js	2026-12-08 22:00:25.459548513 +0000
++++ site.js	2026-12-08 22:00:34.553777401 +0000
+@@ -15,21 +15,21 @@
+       backWork: '← Work', notFound: 'Page not found',
+       projNotFound: 'That project doesn’t exist.', seeAllWork: 'See all work →',
+       bioSoon: 'Biography coming soon.', noProjects: 'No projects yet.', noImages: 'No images yet.',
+-      credits: 'Credits', talkToNaama: 'Talk with Naama →'
++      credits: 'Credits', talkToNaama: 'Talk with Naama →', talkToZippora: 'Talk with Zippora on WhatsApp →'
+     },
+     es: {
+       navIndex: 'Inicio', navWork: 'Obra', navAbout: 'Estudio', navContact: 'Contacto',
+       backWork: '← Obra', notFound: 'Página no encontrada',
+       projNotFound: 'Este proyecto no existe.', seeAllWork: 'Ver toda la obra →',
+       bioSoon: 'Biografía próximamente.', noProjects: 'Aún no hay proyectos.',
+-      noImages: 'Aún no hay imágenes.', credits: 'Créditos', talkToNaama: 'Habla con Naama →'
++      noImages: 'Aún no hay imágenes.', credits: 'Créditos', talkToNaama: 'Habla con Naama →', talkToZippora: 'Habla con Séfora por WhatsApp →'
+     },
+     ca: {
+       navIndex: 'Inici', navWork: 'Obra', navAbout: 'Estudi', navContact: 'Contacte',
+       backWork: '← Obra', notFound: 'Pàgina no trobada',
+       projNotFound: 'Aquest projecte no existeix.', seeAllWork: 'Veure tota l’obra →',
+       bioSoon: 'Biografia pròximament.', noProjects: 'Encara no hi ha projectes.',
+-      noImages: 'Encara no hi ha imatges.', credits: 'Crèdits', talkToNaama: 'Parla amb la Naama →'
++      noImages: 'Encara no hi ha imatges.', credits: 'Crèdits', talkToNaama: 'Parla amb la Naama →', talkToZippora: 'Parla amb la Sèfora per WhatsApp →'
+     }
+   };
+ 
+@@ -364,6 +364,9 @@
+       var naamaLink = projectSlug(p) === 'naama'
+         ? '<p class="detail-cta"><a href="/naama">' + esc(s('talkToNaama', L)) + '</a></p>'
+         : '';
++      var zipporaLink = projectSlug(p) === 'zippora'
++        ? '<p class="detail-cta"><a href="https://wa.me/34633271107?text=Hola%2C%20S%C3%A9fora." target="_blank" rel="noopener">' + esc(s('talkToZippora', L)) + '</a></p>'
++        : '';
+       main.innerHTML =
+         '<p class="crumb"><a href="' + px + '/work">' + esc(s('backWork', L)) + '</a></p>' +
+         '<article class="project-detail">' +
+@@ -372,7 +375,7 @@
+         (medium ? '<span>' + esc(medium) + '</span>' : '') +
+         (p.year ? '<span>' + esc(p.year) + '</span>' : '') +
+         '</div>' +
+-        naamaLink +
++        naamaLink + zipporaLink +
+         (proseHtml ? '<div class="prose">' + proseHtml + '</div>' : '') +
+         (media ? '<div class="detail-media">' + media + '</div>' : '') +
+         creditsHtml +

@@ -1,0 +1,43 @@
+--- index.orig.js	2026-12-08 22:00:25.458427180 +0000
++++ index.js	2026-12-08 22:00:34.551869728 +0000
+@@ -446,7 +446,8 @@
+     noProjects: "No projects yet.",
+     noImages: "No images yet.",
+     credits: "Credits",
+-    talkToNaama: "Talk with Naama \u2192"
++    talkToNaama: "Talk with Naama \u2192",
++    talkToZippora: "Talk with Zippora on WhatsApp \u2192"
+   },
+   es: {
+     navIndex: "Inicio",
+@@ -463,7 +464,8 @@
+     noProjects: "A\xFAn no hay proyectos.",
+     noImages: "A\xFAn no hay im\xE1genes.",
+     credits: "Cr\xE9ditos",
+-    talkToNaama: "Habla con Naama \u2192"
++    talkToNaama: "Habla con Naama \u2192",
++    talkToZippora: "Habla con Séfora por WhatsApp \u2192"
+   },
+   ca: {
+     navIndex: "Inici",
+@@ -480,7 +482,8 @@
+     noProjects: "Encara no hi ha projectes.",
+     noImages: "Encara no hi ha imatges.",
+     credits: "Cr\xE8dits",
+-    talkToNaama: "Parla amb la Naama \u2192"
++    talkToNaama: "Parla amb la Naama \u2192",
++    talkToZippora: "Parla amb la Sèfora per WhatsApp \u2192"
+   }
+ };
+ function s(key, L) {
+@@ -804,8 +807,9 @@
+   media += galleryImages.map((x, i) => imgTag(x, p.title, !hasInline && noVideo && i === 0)).join("");
+   const proseHtml = desc ? paragraphs(desc, p.images, p.title, noVideo) : "";
+   const naamaLink = projectSlug(p) === "naama" ? `<p class="detail-cta"><a href="/naama">${escHtml(s("talkToNaama", L))}</a></p>` : "";
++  const zipporaLink = projectSlug(p) === "zippora" ? `<p class="detail-cta"><a href="https://wa.me/34633271107?text=Hola%2C%20S%C3%A9fora." target="_blank" rel="noopener">${escHtml(s("talkToZippora", L))}</a></p>` : "";
+   const creditsHtml = (p.credits || "").trim() ? `<section class="credits"><h2 class="credits-label">${escHtml(s("credits", L))}</h2><div class="credits-body">${escHtml(p.credits.trim()).replace(/\r?\n/g, "<br>")}</div></section>` : "";
+-  return `<p class="crumb"><a href="${px}/work">${escHtml(s("backWork", L))}</a></p><article class="project-detail"><h1 class="title">${escHtml(p.title || "Untitled")}</h1><div class="detail-meta">` + (medium ? `<span>${escHtml(medium)}</span>` : "") + (p.year ? `<span>${escHtml(p.year)}</span>` : "") + "</div>" + naamaLink + (proseHtml ? `<div class="prose">${proseHtml}</div>` : "") + (media ? `<div class="detail-media">${media}</div>` : "") + creditsHtml + "</article>";
++  return `<p class="crumb"><a href="${px}/work">${escHtml(s("backWork", L))}</a></p><article class="project-detail"><h1 class="title">${escHtml(p.title || "Untitled")}</h1><div class="detail-meta">` + (medium ? `<span>${escHtml(medium)}</span>` : "") + (p.year ? `<span>${escHtml(p.year)}</span>` : "") + "</div>" + naamaLink + zipporaLink + (proseHtml ? `<div class="prose">${proseHtml}</div>` : "") + (media ? `<div class="detail-media">${media}</div>` : "") + creditsHtml + "</article>";
+ }
+ __name(renderProject, "renderProject");
+ function jsonLd(c, key, project, canonical, L) {
